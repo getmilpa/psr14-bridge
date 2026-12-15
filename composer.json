@@ -1,0 +1,68 @@
+{
+    "name": "milpa/psr14-bridge",
+    "description": "Explicit opt-in PSR-14 EventDispatcherInterface and ListenerProviderInterface bridge over MilpaEventDispatcherInterface with priority ordering, StoppableEventInterface support, and zero double-dispatch.",
+    "keywords": [
+        "php",
+        "milpa",
+        "framework",
+        "psr-14",
+        "events",
+        "event-dispatcher",
+        "bridge",
+        "capability"
+    ],
+    "type": "milpa-capability",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/getmilpa/psr14-bridge",
+    "authors": [
+        {
+            "name": "Rodrigo Vicente - TeamX Agency",
+            "homepage": "https://x.com/rodrigoteamx"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "milpa/core": ">=0.15 <1.0",
+        "psr/event-dispatcher": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "milpa/events": ">=0.4 <1.0",
+        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Milpa\\Psr14Bridge\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Milpa\\Psr14Bridge\\Tests\\": "tests/",
+            "Milpa\\Docs\\": "vendor/milpa/core/tools/gen-docs/"
+        }
+    },
+    "extra": {
+        "milpa": {
+            "capability": {
+                "id": "psr14-bridge",
+                "title": "Explicit PSR-14 EventDispatcherInterface and ListenerProviderInterface bridge over MilpaEventDispatcherInterface",
+                "unlocks": [
+                    "Milpa\\Psr14Bridge\\Psr14EventDispatcher",
+                    "Milpa\\Psr14Bridge\\ListenerProvider",
+                    "Milpa\\Psr14Bridge\\MilpaToPsr14Bridge",
+                    "Milpa\\Psr14Bridge\\MilpaBridgedEvent",
+                    "Milpa\\Psr14Bridge\\StoppableEvent"
+                ],
+                "provides": [
+                    "events.psr14-bridge"
+                ],
+                "briefing": "Composer library milpa/psr14-bridge is installed and autoloaded (do NOT add to plugin requires; never renames MilpaEventDispatcherInterface). Register typed listeners on Milpa\\Psr14Bridge\\ListenerProvider::listen($eventClass, $callable, $priority) and dispatch via Milpa\\Psr14Bridge\\Psr14EventDispatcher($provider, $optionalMilpaDispatcher) — enforces priority + FIFO order, StoppableEventInterface, exception propagation, and loop guards. Forward selected Milpa string events into PSR-14 explicitly with (new Milpa\\Psr14Bridge\\MilpaToPsr14Bridge($milpaDispatcher, $psr14Dispatcher))->bridge('<pattern>') with zero double-dispatch.",
+                "contracts": {
+                    "events.psr14-bridge": "Milpa\\Psr14Bridge\\Psr14EventDispatcher"
+                }
+            }
+        }
+    }
+}
